@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI 프로젝트 엔지니어링 대시보드</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Pretendard Font -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Pretendard', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#1e293b',
+                            900: '#0f172a',
+                        },
+                        brand: {
+                            blue: '#2563eb',
+                            light: '#eff6ff',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Pretendard', sans-serif; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 flex h-screen overflow-hidden">
+
+    <!-- Sidebar -->
+    <aside class="w-64 bg-navy-900 text-white hidden md:flex flex-col shadow-xl z-20">
+        <div class="p-6 flex items-center space-x-3 border-b border-navy-800">
+            <div class="w-8 h-8 rounded bg-brand-blue flex items-center justify-center font-bold text-lg shadow-lg">
+                <i class="fa-solid fa-robot"></i>
+            </div>
+            <span class="text-lg font-semibold tracking-wide">AI Report Sys</span>
+        </div>
+        
+        <nav class="flex-1 px-4 py-6 space-y-2 overflow-y-auto hide-scrollbar">
+            <a href="#" class="flex items-center space-x-3 px-4 py-3 bg-brand-blue/20 text-brand-blue rounded-xl font-medium transition-colors">
+                <i class="fa-solid fa-border-all w-5"></i>
+                <span>대시보드 홈</span>
+            </a>
+            <a href="#" class="flex items-center space-x-3 px-4 py-3 text-gray-400 hover:bg-navy-800 hover:text-white rounded-xl font-medium transition-colors">
+                <i class="fa-solid fa-file-lines w-5"></i>
+                <span>표준안 보고서 관리</span>
+            </a>
+            <a href="#" class="flex items-center space-x-3 px-4 py-3 text-gray-400 hover:bg-navy-800 hover:text-white rounded-xl font-medium transition-colors">
+                <i class="fa-solid fa-building-columns w-5"></i>
+                <span>공공기관 프로젝트</span>
+            </a>
+            <a href="#" class="flex items-center space-x-3 px-4 py-3 text-gray-400 hover:bg-navy-800 hover:text-white rounded-xl font-medium transition-colors">
+                <i class="fa-solid fa-user-check w-5"></i>
+                <span>교차 피드백 센터</span>
+            </a>
+            <a href="#" class="flex items-center space-x-3 px-4 py-3 text-gray-400 hover:bg-navy-800 hover:text-white rounded-xl font-medium transition-colors">
+                <i class="fa-solid fa-gear w-5"></i>
+                <span>시스템 설정</span>
+            </a>
+        </nav>
+
+        <div class="p-4 border-t border-navy-800">
+            <div class="flex items-center space-x-3 px-4 py-2">
+                <img src="https://ui-avatars.com/api/?name=Admin&background=2563eb&color=fff" alt="Profile" class="w-9 h-9 rounded-full border-2 border-navy-800">
+                <div class="flex flex-col">
+                    <span class="text-sm font-medium text-white">관리자</span>
+                    <span class="text-xs text-gray-400">데이터 기획팀</span>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="flex-1 flex flex-col h-screen overflow-hidden">
+        <!-- Top Header -->
+        <header class="bg-white shadow-sm h-16 flex items-center justify-between px-6 lg:px-10 z-10">
+            <div class="flex items-center">
+                <button class="md:hidden text-gray-500 hover:text-gray-700 mr-4">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+                <div class="relative hidden sm:block">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                    <input type="text" placeholder="보고서 및 데이터 검색..." class="pl-10 pr-4 py-2 bg-gray-50 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-blue/50 focus:border-transparent w-64 transition-all">
+                </div>
+            </div>
+            <div class="flex items-center space-x-5 text-gray-500">
+                <button class="hover:text-brand-blue transition-colors relative">
+                    <i class="fa-regular fa-bell text-xl"></i>
+                    <span class="absolute -top-1 -right-1 w-2.5 h-2.5 bg-red-500 rounded-full border-2 border-white"></span>
+                </button>
+                <button class="hover:text-brand-blue transition-colors">
+                    <i class="fa-regular fa-circle-question text-xl"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Dashboard Canvas -->
+        <main class="flex-1 overflow-y-auto p-6 lg:p-10 bg-gray-50">
+            <div class="max-w-7xl mx-auto space-y-8">
+                
+                <!-- Page Title -->
+                <div>
+                    <h1 class="text-2xl font-bold text-gray-900">AI 프로젝트 엔지니어링 대시보드</h1>
+                    <p class="text-sm text-gray-500 mt-1">영화 제작 공정 AI 도입 및 윤리 과제 보고서 통합 관리 현황</p>
+                </div>
+
+                <!-- KPI Cards (Top Row) -->
+                <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+                    <!-- KPI 1 -->
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 flex items-center space-x-4">
+                        <div class="w-12 h-12 rounded-full bg-brand-light flex items-center justify-center text-brand-blue text-xl">
+                            <i class="fa-solid fa-file-contract"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm font-medium text-gray-500">전체 표준안 보고서</p>
+                            <h3 class="text-2xl font-bold text-gray-900 mt-1">124<span class="text-sm font-normal text-gray-400 ml-1">건</span></h3>
+                        </div>
+                    </div>
+                    <!-- KPI 2 -->
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 flex items-center space-x-4">
+                        <div class="w-12 h-12 rounded-full bg-green-50 flex items-center justify-center text-green-600 text-xl">
+                            <i class="fa-solid fa-check-double"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm font-medium text-gray-500">공공기관 제출 완료</p>
+                            <h3 class="text-2xl font-bold text-gray-900 mt-1">82<span class="text-sm font-normal text-gray-400 ml-1">건</span></h3>
+                        </div>
+                    </div>
+                    <!-- KPI 3 -->
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 flex items-center space-x-4">
+                        <div class="w-12 h-12 rounded-full bg-orange-50 flex items-center justify-center text-orange-500 text-xl">
+                            <i class="fa-solid fa-comments"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm font-medium text-gray-500">전문가 피드백 대기</p>
+                            <h3 class="text-2xl font-bold text-gray-900 mt-1">15<span class="text-sm font-normal text-gray-400 ml-1">건</span></h3>
+                        </div>
+                    </div>
+                    <!-- KPI 4 -->
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 flex items-center space-x-4">
+                        <div class="w-12 h-12 rounded-full bg-purple-50 flex items-center justify-center text-purple-600 text-xl">
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm font-medium text-gray-500">고위험 윤리 과제</p>
+                            <h3 class="text-2xl font-bold text-gray-900 mt-1">21<span class="text-sm font-normal text-gray-400 ml-1">건</span></h3>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Grid Layout -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    
+                    <!-- Section 1: 신규 데이터 제작 공정 및 표준안 보고서 현황 -->
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 lg:col-span-2 flex flex-col">
+                        <div class="flex justify-between items-center mb-6">
+                            <h2 class="text-lg font-bold text-gray-900">신규 데이터 제작 공정 및 표준안 현황</h2>
+                            <button class="text-sm text-brand-blue hover:underline font-medium">상세보기</button>
+                        </div>
+                        <div class="flex-1 relative w-full h-64">
+                            <canvas id="processChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Section 2: 공공기관 보고서 진행 상황 -->
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 flex flex-col">
+                        <div class="flex justify-between items-center mb-6">
+                            <h2 class="text-lg font-bold text-gray-900">공공기관 제출 진행 상황</h2>
+                            <i class="fa-solid fa-ellipsis text-gray-400 cursor-pointer hover:text-gray-600"></i>
+                        </div>
+                        <div class="flex-1 relative flex items-center justify-center h-64">
+                            <canvas id="publicChart"></canvas>
+                        </div>
+                        <div class="mt-4 grid grid-cols-2 gap-4 text-center">
+                            <div class="bg-gray-50 rounded-lg p-3">
+                                <p class="text-xs text-gray-500">제출 기한 임박</p>
+                                <p class="text-lg font-bold text-orange-500 mt-1">3건</p>
+                            </div>
+                            <div class="bg-gray-50 rounded-lg p-3">
+                                <p class="text-xs text-gray-500">승인 완료</p>
+                                <p class="text-lg font-bold text-green-600 mt-1">45건</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 3: 전문가 교차 피드백 데이터 -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+                    <div class="flex justify-between items-center mb-6">
+                        <div>
+                            <h2 class="text-lg font-bold text-gray-900">최근 전문가 교차 피드백 데이터</h2>
+                            <p class="text-sm text-gray-500 mt-1">AI 편향성, 저작권, 데이터 출처에 대한 외부 전문가 검수 결과</p>
+                        </div>
+                        <button class="px-4 py-2 bg-gray-50 hover:bg-gray-100 text-gray-700 text-sm font-medium rounded-lg border border-gray-200 transition-colors">
+                            전체 피드백 보기
+                        </button>
+                    </div>
+                    
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="text-sm font-medium text-gray-500 border-b border-gray-100">
+                                    <th class="pb-3 px-4">보고서 명</th>
+                                    <th class="pb-3 px-4">담당 전문가</th>
+                                    <th class="pb-3 px-4">주요 검수 항목</th>
+                                    <th class="pb-3 px-4">위험도</th>
+                                    <th class="pb-3 px-4 text-right">상태</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-sm divide-y divide-gray-50">
+                                <tr class="hover:bg-gray-50/50 transition-colors">
+                                    <td class="py-4 px-4 font-medium text-gray-800">AI 음성 합성 라이선스 검토</td>
+                                    <td class="py-4 px-4 text-gray-600 flex items-center space-x-2">
+                                        <div class="w-6 h-6 rounded-full bg-blue-100 text-blue-600 flex justify-center items-center text-xs font-bold">K</div>
+                                        <span>김변호사 (저작권법)</span>
+                                    </td>
+                                    <td class="py-4 px-4 text-gray-600">음성권 침해 및 2차 저작물 규정</td>
+                                    <td class="py-4 px-4"><span class="px-2.5 py-1 bg-red-50 text-red-600 rounded-md text-xs font-semibold">높음</span></td>
+                                    <td class="py-4 px-4 text-right"><span class="flex items-center justify-end text-orange-500 font-medium"><i class="fa-solid fa-circle text-[8px] mr-1.5"></i>수정 요망</span></td>
+                                </tr>
+                                <tr class="hover:bg-gray-50/50 transition-colors">
+                                    <td class="py-4 px-4 font-medium text-gray-800">VFX 군중 생성 편향성 평가</td>
+                                    <td class="py-4 px-4 text-gray-600 flex items-center space-x-2">
+                                        <div class="w-6 h-6 rounded-full bg-green-100 text-green-600 flex justify-center items-center text-xs font-bold">L</div>
+                                        <span>이교수 (AI윤리)</span>
+                                    </td>
+                                    <td class="py-4 px-4 text-gray-600">인종/문화적 고정관념 데이터 편향</td>
+                                    <td class="py-4 px-4"><span class="px-2.5 py-1 bg-yellow-50 text-yellow-600 rounded-md text-xs font-semibold">보통</span></td>
+                                    <td class="py-4 px-4 text-right"><span class="flex items-center justify-end text-blue-500 font-medium"><i class="fa-solid fa-circle text-[8px] mr-1.5"></i>검수 중</span></td>
+                                </tr>
+                                <tr class="hover:bg-gray-50/50 transition-colors">
+                                    <td class="py-4 px-4 font-medium text-gray-800">EU AI Act 대응 영향 평가서</td>
+                                    <td class="py-4 px-4 text-gray-600 flex items-center space-x-2">
+                                        <div class="w-6 h-6 rounded-full bg-purple-100 text-purple-600 flex justify-center items-center text-xs font-bold">P</div>
+                                        <span>박연구원 (정책)</span>
+                                    </td>
+                                    <td class="py-4 px-4 text-gray-600">투명성 의무 및 워터마크 규제</td>
+                                    <td class="py-4 px-4"><span class="px-2.5 py-1 bg-gray-100 text-gray-600 rounded-md text-xs font-semibold">낮음</span></td>
+                                    <td class="py-4 px-4 text-right"><span class="flex items-center justify-end text-green-500 font-medium"><i class="fa-solid fa-circle text-[8px] mr-1.5"></i>완료</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Chart Scripts -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Chart Defaults for Minimalist Look
+            Chart.defaults.font.family = "'Pretendard', sans-serif";
+            Chart.defaults.color = '#64748b';
+            Chart.defaults.scale.grid.color = '#f1f5f9';
+            
+            // 1. Bar Chart: 신규 데이터 제작 공정 및 표준안 현황
+            const ctxProcess = document.getElementById('processChart').getContext('2d');
+            new Chart(ctxProcess, {
+                type: 'bar',
+                data: {
+                    labels: ['기획/프리', '프로덕션', '포스트프로덕션', '배급/마케팅', '법제도 가이드'],
+                    datasets: [
+                        {
+                            label: '작성 완료',
+                            data: [45, 30, 55, 20, 60],
+                            backgroundColor: '#2563eb', // Brand Blue
+                            borderRadius: 6,
+                            barThickness: 24
+                        },
+                        {
+                            label: '진행 중',
+                            data: [15, 25, 20, 10, 10],
+                            backgroundColor: '#93c5fd', // Light Blue
+                            borderRadius: 6,
+                            barThickness: 24
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            align: 'end',
+                            labels: { usePointStyle: true, boxWidth: 8 }
+                        },
+                        tooltip: {
+                            backgroundColor: '#1e293b',
+                            padding: 12,
+                            cornerRadius: 8
+                        }
+                    },
+                    scales: {
+                        x: { stacked: true, grid: { display: false } },
+                        y: { stacked: true, border: { display: false } }
+                    }
+                }
+            });
+
+            // 2. Doughnut Chart: 공공기관 보고서 진행 상황
+            const ctxPublic = document.getElementById('publicChart').getContext('2d');
+            new Chart(ctxPublic, {
+                type: 'doughnut',
+                data: {
+                    labels: ['제출 완료', '내부 검토 중', '보완 작성 중', '기획 단계'],
+                    datasets: [{
+                        data: [45, 25, 15, 15],
+                        backgroundColor: [
+                            '#2563eb', // Blue
+                            '#3b82f6', // Light Blue
+                            '#cbd5e1', // Slate
+                            '#f1f5f9'  // Light Slate
+                        ],
+                        borderWidth: 0,
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '75%',
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: { usePointStyle: true, boxWidth: 8, padding: 20 }
+                        },
+                        tooltip: {
+                            backgroundColor: '#1e293b',
+                            padding: 12,
+                            cornerRadius: 8
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
