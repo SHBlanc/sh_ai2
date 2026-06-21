@@ -26,8 +26,8 @@
                             900: '#0f172a',
                         },
                         brand: {
-                            blue: '#2563eb',
-                            light: '#eff6ff',
+                            green: '#16a34a',
+                            light: '#f0fdf4',
                         }
                     }
                 }
@@ -45,30 +45,30 @@
     <!-- Sidebar -->
     <aside class="w-64 bg-navy-900 text-white hidden md:flex flex-col shadow-xl z-20">
         <div class="p-6 flex items-center space-x-3 border-b border-navy-800">
-            <div class="w-8 h-8 rounded bg-brand-blue flex items-center justify-center font-bold text-lg shadow-lg">
+            <div class="w-8 h-8 rounded bg-brand-green flex items-center justify-center font-bold text-lg shadow-lg">
                 <i class="fa-solid fa-robot"></i>
             </div>
             <span class="text-lg font-semibold tracking-wide">AI Report Sys</span>
         </div>
         
         <nav class="flex-1 px-4 py-6 space-y-2 overflow-y-auto hide-scrollbar">
-            <a href="#" class="flex items-center space-x-3 px-4 py-3 bg-brand-blue/20 text-brand-blue rounded-xl font-medium transition-colors">
+            <a href="#" class="nav-item flex items-center space-x-3 px-4 py-3 bg-brand-green/20 text-brand-green rounded-xl font-medium transition-colors" data-target="home">
                 <i class="fa-solid fa-border-all w-5"></i>
                 <span>대시보드 홈</span>
             </a>
-            <a href="#" class="flex items-center space-x-3 px-4 py-3 text-gray-400 hover:bg-navy-800 hover:text-white rounded-xl font-medium transition-colors">
+            <a href="#" class="nav-item flex items-center space-x-3 px-4 py-3 text-gray-400 hover:bg-navy-800 hover:text-white rounded-xl font-medium transition-colors" data-target="report">
                 <i class="fa-solid fa-file-lines w-5"></i>
                 <span>표준안 보고서 관리</span>
             </a>
-            <a href="#" class="flex items-center space-x-3 px-4 py-3 text-gray-400 hover:bg-navy-800 hover:text-white rounded-xl font-medium transition-colors">
+            <a href="#" class="nav-item flex items-center space-x-3 px-4 py-3 text-gray-400 hover:bg-navy-800 hover:text-white rounded-xl font-medium transition-colors" data-target="public">
                 <i class="fa-solid fa-building-columns w-5"></i>
                 <span>공공기관 프로젝트</span>
             </a>
-            <a href="#" class="flex items-center space-x-3 px-4 py-3 text-gray-400 hover:bg-navy-800 hover:text-white rounded-xl font-medium transition-colors">
+            <a href="#" class="nav-item flex items-center space-x-3 px-4 py-3 text-gray-400 hover:bg-navy-800 hover:text-white rounded-xl font-medium transition-colors" data-target="feedback">
                 <i class="fa-solid fa-user-check w-5"></i>
                 <span>교차 피드백 센터</span>
             </a>
-            <a href="#" class="flex items-center space-x-3 px-4 py-3 text-gray-400 hover:bg-navy-800 hover:text-white rounded-xl font-medium transition-colors">
+            <a href="#" class="nav-item flex items-center space-x-3 px-4 py-3 text-gray-400 hover:bg-navy-800 hover:text-white rounded-xl font-medium transition-colors" data-target="settings">
                 <i class="fa-solid fa-gear w-5"></i>
                 <span>시스템 설정</span>
             </a>
@@ -76,7 +76,7 @@
 
         <div class="p-4 border-t border-navy-800">
             <div class="flex items-center space-x-3 px-4 py-2">
-                <img src="https://ui-avatars.com/api/?name=Admin&background=2563eb&color=fff" alt="Profile" class="w-9 h-9 rounded-full border-2 border-navy-800">
+                <img src="https://ui-avatars.com/api/?name=Admin&background=16a34a&color=fff" alt="Profile" class="w-9 h-9 rounded-full border-2 border-navy-800">
                 <div class="flex flex-col">
                     <span class="text-sm font-medium text-white">관리자</span>
                     <span class="text-xs text-gray-400">데이터 기획팀</span>
@@ -95,15 +95,15 @@
                 </button>
                 <div class="relative hidden sm:block">
                     <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
-                    <input type="text" placeholder="보고서 및 데이터 검색..." class="pl-10 pr-4 py-2 bg-gray-50 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-blue/50 focus:border-transparent w-64 transition-all">
+                    <input type="text" placeholder="보고서 및 데이터 검색..." class="pl-10 pr-4 py-2 bg-gray-50 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-brand-green/50 focus:border-transparent w-64 transition-all">
                 </div>
             </div>
             <div class="flex items-center space-x-5 text-gray-500">
-                <button class="hover:text-brand-blue transition-colors relative">
+                <button class="hover:text-brand-green transition-colors relative">
                     <i class="fa-regular fa-bell text-xl"></i>
                     <span class="absolute -top-1 -right-1 w-2.5 h-2.5 bg-red-500 rounded-full border-2 border-white"></span>
                 </button>
-                <button class="hover:text-brand-blue transition-colors">
+                <button class="hover:text-brand-green transition-colors">
                     <i class="fa-regular fa-circle-question text-xl"></i>
                 </button>
             </div>
@@ -115,15 +115,15 @@
                 
                 <!-- Page Title -->
                 <div>
-                    <h1 class="text-2xl font-bold text-gray-900">AI 프로젝트 엔지니어링 대시보드</h1>
-                    <p class="text-sm text-gray-500 mt-1">영화 제작 공정 AI 도입 및 윤리 과제 보고서 통합 관리 현황</p>
+                    <h1 id="page-title" class="text-2xl font-bold text-gray-900">AI 프로젝트 엔지니어링 대시보드</h1>
+                    <p id="page-desc" class="text-sm text-gray-500 mt-1">영화 제작 공정 AI 도입 및 윤리 과제 보고서 통합 관리 현황</p>
                 </div>
 
                 <!-- KPI Cards (Top Row) -->
-                <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+                <div id="kpi-section" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
                     <!-- KPI 1 -->
                     <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 flex items-center space-x-4">
-                        <div class="w-12 h-12 rounded-full bg-brand-light flex items-center justify-center text-brand-blue text-xl">
+                        <div class="w-12 h-12 rounded-full bg-brand-light flex items-center justify-center text-brand-green text-xl">
                             <i class="fa-solid fa-file-contract"></i>
                         </div>
                         <div>
@@ -164,26 +164,26 @@
                 </div>
 
                 <!-- Main Grid Layout -->
-                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div id="charts-container" class="grid grid-cols-1 lg:grid-cols-3 gap-8">
                     
                     <!-- Section 1: 신규 데이터 제작 공정 및 표준안 보고서 현황 -->
-                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 lg:col-span-2 flex flex-col">
+                    <div id="report-section" class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 lg:col-span-2 flex flex-col transition-all">
                         <div class="flex justify-between items-center mb-6">
                             <h2 class="text-lg font-bold text-gray-900">신규 데이터 제작 공정 및 표준안 현황</h2>
-                            <button class="text-sm text-brand-blue hover:underline font-medium">상세보기</button>
+                            <button class="text-sm text-brand-green hover:underline font-medium">상세보기</button>
                         </div>
-                        <div class="flex-1 relative w-full h-64">
+                        <div class="flex-1 relative w-full h-64 min-h-[300px]">
                             <canvas id="processChart"></canvas>
                         </div>
                     </div>
 
                     <!-- Section 2: 공공기관 보고서 진행 상황 -->
-                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 flex flex-col">
+                    <div id="public-section" class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 flex flex-col transition-all">
                         <div class="flex justify-between items-center mb-6">
                             <h2 class="text-lg font-bold text-gray-900">공공기관 제출 진행 상황</h2>
                             <i class="fa-solid fa-ellipsis text-gray-400 cursor-pointer hover:text-gray-600"></i>
                         </div>
-                        <div class="flex-1 relative flex items-center justify-center h-64">
+                        <div class="flex-1 relative flex items-center justify-center h-64 min-h-[300px]">
                             <canvas id="publicChart"></canvas>
                         </div>
                         <div class="mt-4 grid grid-cols-2 gap-4 text-center">
@@ -200,7 +200,7 @@
                 </div>
 
                 <!-- Section 3: 전문가 교차 피드백 데이터 -->
-                <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+                <div id="feedback-section" class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 transition-all">
                     <div class="flex justify-between items-center mb-6">
                         <div>
                             <h2 class="text-lg font-bold text-gray-900">최근 전문가 교차 피드백 데이터</h2>
@@ -258,6 +258,15 @@
                     </div>
                 </div>
 
+                <!-- Section 4: 시스템 설정 (초기 숨김) -->
+                <div id="settings-section" class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 hidden transition-all">
+                    <div class="flex flex-col items-center justify-center py-20 text-gray-500">
+                        <i class="fa-solid fa-gear text-5xl mb-4 text-gray-300"></i>
+                        <h2 class="text-xl font-bold text-gray-700 mb-2">시스템 설정</h2>
+                        <p class="text-sm font-medium">설정 기능은 현재 준비 중입니다.</p>
+                    </div>
+                </div>
+
             </div>
         </main>
     </div>
@@ -265,6 +274,99 @@
     <!-- Chart Scripts -->
     <script>
         document.addEventListener('DOMContentLoaded', function() {
+            // 사이드바 탭 클릭 시 활성화 로직 추가
+            const navItems = document.querySelectorAll('.nav-item');
+            
+            // View Switching Logic
+            const views = {
+                home: () => {
+                    document.getElementById('page-title').innerText = "AI 프로젝트 엔지니어링 대시보드";
+                    document.getElementById('page-desc').innerText = "영화 제작 공정 AI 도입 및 윤리 과제 보고서 통합 관리 현황";
+                    document.getElementById('kpi-section').classList.remove('hidden');
+                    const charts = document.getElementById('charts-container');
+                    charts.classList.remove('hidden', 'block');
+                    charts.classList.add('grid');
+                    const report = document.getElementById('report-section');
+                    report.classList.remove('hidden');
+                    report.classList.add('lg:col-span-2');
+                    document.getElementById('public-section').classList.remove('hidden');
+                    document.getElementById('feedback-section').classList.remove('hidden');
+                    document.getElementById('settings-section').classList.add('hidden');
+                    setTimeout(() => {
+                        if(window.processChartInstance) window.processChartInstance.resize();
+                        if(window.publicChartInstance) window.publicChartInstance.resize();
+                    }, 50);
+                },
+                report: () => {
+                    document.getElementById('page-title').innerText = "표준안 보고서 관리";
+                    document.getElementById('page-desc').innerText = "신규 데이터 제작 공정 및 표준안 현황 상세 분석";
+                    document.getElementById('kpi-section').classList.add('hidden');
+                    const charts = document.getElementById('charts-container');
+                    charts.classList.remove('hidden', 'grid');
+                    charts.classList.add('block');
+                    const report = document.getElementById('report-section');
+                    report.classList.remove('hidden');
+                    report.classList.remove('lg:col-span-2');
+                    document.getElementById('public-section').classList.add('hidden');
+                    document.getElementById('feedback-section').classList.add('hidden');
+                    document.getElementById('settings-section').classList.add('hidden');
+                    setTimeout(() => {
+                        if(window.processChartInstance) window.processChartInstance.resize();
+                    }, 50);
+                },
+                public: () => {
+                    document.getElementById('page-title').innerText = "공공기관 프로젝트";
+                    document.getElementById('page-desc').innerText = "공공기관 제출 진행 상황 상세 현황";
+                    document.getElementById('kpi-section').classList.add('hidden');
+                    const charts = document.getElementById('charts-container');
+                    charts.classList.remove('hidden', 'grid');
+                    charts.classList.add('block');
+                    document.getElementById('report-section').classList.add('hidden');
+                    document.getElementById('public-section').classList.remove('hidden');
+                    document.getElementById('feedback-section').classList.add('hidden');
+                    document.getElementById('settings-section').classList.add('hidden');
+                    setTimeout(() => {
+                        if(window.publicChartInstance) window.publicChartInstance.resize();
+                    }, 50);
+                },
+                feedback: () => {
+                    document.getElementById('page-title').innerText = "교차 피드백 센터";
+                    document.getElementById('page-desc').innerText = "전문가 교차 검수 및 피드백 데이터 관리";
+                    document.getElementById('kpi-section').classList.add('hidden');
+                    document.getElementById('charts-container').classList.add('hidden');
+                    document.getElementById('feedback-section').classList.remove('hidden');
+                    document.getElementById('settings-section').classList.add('hidden');
+                },
+                settings: () => {
+                    document.getElementById('page-title').innerText = "시스템 설정";
+                    document.getElementById('page-desc').innerText = "대시보드 환경 및 시스템 관리";
+                    document.getElementById('kpi-section').classList.add('hidden');
+                    document.getElementById('charts-container').classList.add('hidden');
+                    document.getElementById('feedback-section').classList.add('hidden');
+                    document.getElementById('settings-section').classList.remove('hidden');
+                }
+            };
+
+            navItems.forEach(item => {
+                item.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // 모든 탭에서 활성화 스타일 제거 및 비활성화 스타일 추가
+                    navItems.forEach(nav => {
+                        nav.classList.remove('bg-brand-green/20', 'text-brand-green');
+                        nav.classList.add('text-gray-400', 'hover:bg-navy-800', 'hover:text-white');
+                    });
+                    
+                    // 클릭된 탭에 활성화 스타일 추가
+                    this.classList.remove('text-gray-400', 'hover:bg-navy-800', 'hover:text-white');
+                    this.classList.add('bg-brand-green/20', 'text-brand-green');
+
+                    // 탭별 콘텐츠 전환 실행
+                    const target = this.getAttribute('data-target');
+                    if(views[target]) views[target]();
+                });
+            });
+
             // Chart Defaults for Minimalist Look
             Chart.defaults.font.family = "'Pretendard', sans-serif";
             Chart.defaults.color = '#64748b';
@@ -272,7 +374,7 @@
             
             // 1. Bar Chart: 신규 데이터 제작 공정 및 표준안 현황
             const ctxProcess = document.getElementById('processChart').getContext('2d');
-            new Chart(ctxProcess, {
+            window.processChartInstance = new Chart(ctxProcess, {
                 type: 'bar',
                 data: {
                     labels: ['기획/프리', '프로덕션', '포스트프로덕션', '배급/마케팅', '법제도 가이드'],
@@ -280,14 +382,14 @@
                         {
                             label: '작성 완료',
                             data: [45, 30, 55, 20, 60],
-                            backgroundColor: '#2563eb', // Brand Blue
+                            backgroundColor: '#16a34a', // Brand Green
                             borderRadius: 6,
                             barThickness: 24
                         },
                         {
                             label: '진행 중',
                             data: [15, 25, 20, 10, 10],
-                            backgroundColor: '#93c5fd', // Light Blue
+                            backgroundColor: '#86efac', // Light Green
                             borderRadius: 6,
                             barThickness: 24
                         }
@@ -317,15 +419,15 @@
 
             // 2. Doughnut Chart: 공공기관 보고서 진행 상황
             const ctxPublic = document.getElementById('publicChart').getContext('2d');
-            new Chart(ctxPublic, {
+            window.publicChartInstance = new Chart(ctxPublic, {
                 type: 'doughnut',
                 data: {
                     labels: ['제출 완료', '내부 검토 중', '보완 작성 중', '기획 단계'],
                     datasets: [{
                         data: [45, 25, 15, 15],
                         backgroundColor: [
-                            '#2563eb', // Blue
-                            '#3b82f6', // Light Blue
+                            '#16a34a', // Green
+                            '#4ade80', // Light Green
                             '#cbd5e1', // Slate
                             '#f1f5f9'  // Light Slate
                         ],
